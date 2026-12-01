@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/xoxd-ai/bazel-registry/releases/download/xoxd-public-chrome-v0.2.0/xoxd_public_chrome-0.2.0.tar.gz",
+  "strip_prefix": "xoxd_public_chrome-0.2.0",
+  "integrity": "sha256-WemztVB2nraLgrnz2L+naz0PvNYrFsZOS5GxYrfAsvo=",
+  "archive_type": "tar.gz"
+}
