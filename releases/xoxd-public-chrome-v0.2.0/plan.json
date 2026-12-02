@@ -1,0 +1,20 @@
+{
+  "tag": "xoxd-public-chrome-v0.2.0",
+  "repository": "xoxd-ai/bazel-registry",
+  "registry_commit": "e6d5a7312f5687c48e1e8f0e877a034cb73a3e3c",
+  "artifacts": [
+    {
+      "module": "xoxd_public_chrome",
+      "version": "0.2.0",
+      "asset": "xoxd_public_chrome-0.2.0.tar.gz",
+      "strip_prefix": "xoxd_public_chrome-0.2.0",
+      "sha256": "59e9b3b550769eb68b82b9f3d8bfa76b3d0fbcd62b16c64e4b91b162b7c0b2fa",
+      "integrity": "sha256-WemztVB2nraLgrnz2L+naz0PvNYrFsZOS5GxYrfAsvo=",
+      "files": 23
+    }
+  ],
+  "exporter": "scaffold-modules",
+  "sources": {
+    "scaffold": "cdc1e230209e97f96358452c1d9506661eabac85"
+  }
+}
