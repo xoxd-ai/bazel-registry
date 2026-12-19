@@ -71,6 +71,7 @@ jobs:
             tinyland-server-utils
             tinyland-tracing-middleware
             tinyland-business-pg
+            xoxd-publication
           permission-contents: read
       - name: Verify private source token scope
         env:

@@ -1,0 +1,15 @@
+{
+  "homepage": "https://github.com/xoxd-ai/xoxd-publication",
+  "maintainers": [
+    {
+      "name": "tinyland",
+      "email": "tinyland@tinyland.dev"
+    }
+  ],
+  "versions": [
+    "0.1.0",
+    "0.1.1",
+    "0.1.2"
+  ],
+  "yanked_versions": {}
+}
