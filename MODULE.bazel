@@ -25,7 +25,7 @@ node.toolchain(node_version = "22.22.0")
 # //:smoke_pins_test fails when a pin is not the module's newest published
 # version, so a new version lands with its pin bump and MODULE.bazel.lock.
 bazel_dep(name = "xoxd_public_chrome", version = "0.1.0", dev_dependency = True)
-bazel_dep(name = "xoxd_theme", version = "0.1.1", dev_dependency = True)
+bazel_dep(name = "xoxd_theme", version = "0.2.0", dev_dependency = True)
 bazel_dep(name = "rules_tectonic", version = "0.2.3", dev_dependency = True)
 bazel_dep(name = "prompt_toon", version = "0.3.1", dev_dependency = True)
 

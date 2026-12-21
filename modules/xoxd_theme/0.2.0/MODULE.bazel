@@ -1,0 +1,57 @@
+# The version is kept in step in xoxd-theme.json and package.json, which
+# //test:fouc_test checks. 0.2.0 adds the public saturn_qr rule (qr/);
+# nothing a 0.1.x consumer uses changes, so compatibility_level stays 1.
+module(name = "xoxd_theme", version = "0.2.0", compatibility_level = 1)
+
+bazel_dep(name = "aspect_bazel_lib", version = "2.22.5")
+bazel_dep(name = "aspect_rules_js", version = "2.9.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.3")
+
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
+node.toolchain(node_version = "22.13.1")
+
+# Saturn QR codes (qr/). The drawing tool runs on a hermetic
+# CPython 3.12 from rules_python with wheels pinned by hash in
+# qr/requirements.lock: segno 1.6.6 (BSD-3-Clause), fontTools 4.69.1 (MIT)
+# and Brotli 1.2.1 (MIT), and resvg-py 0.5.0 (MIT) for saturn_qr(png = True)
+# only.
+bazel_dep(name = "rules_python", version = "1.9.3")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(python_version = "3.12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "xoxd_theme_qr_pip",
+    python_version = "3.12",
+    requirements_lock = "//qr:requirements.lock",
+)
+use_repo(pip, "xoxd_theme_qr_pip")
+
+# Test-only: the decoders and rasterisers that prove each code reads. None of
+# them reaches a consumer. Wheels by hash in qr/tests/requirements.lock:
+# zxing-cpp 3.2.2 (Apache-2.0), pypdfium2 5.15.2 (Apache-2.0 or BSD-3-Clause,
+# PDFium BSD-3-Clause), resvg-py 0.5.0 (MIT, resvg 0.48.1 Apache-2.0 or MIT),
+# Pillow 13.0.0 (MIT-CMU) and NumPy 2.5.5 (BSD-3-Clause).
+bazel_dep(name = "rules_cc", version = "0.2.17", dev_dependency = True)
+
+pip_test = use_extension("@rules_python//python/extensions:pip.bzl", "pip", dev_dependency = True)
+pip_test.parse(
+    hub_name = "xoxd_theme_qr_test_pip",
+    python_version = "3.12",
+    requirements_lock = "//qr/tests:requirements.lock",
+)
+use_repo(pip_test, "xoxd_theme_qr_test_pip")
+
+# zbar's QR reader (LGPL-2.1), from the zbar-py 1.0.4 source release, which
+# carries the zbar 0.10 C sources. Built only for the tests.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "xoxd_theme_zbar",
+    build_file = "//qr/decoders:zbar.BUILD.bazel",
+    integrity = "sha256-j5D6NkgPUBCahVWj5N6+1p9w2AhVRf1BMZCuIaFFVGY=",
+    strip_prefix = "zbar-py-1.0.4",
+    urls = ["https://files.pythonhosted.org/packages/91/ba/5f16696d44c69df1d6a890adc60211183d2da90e8de4282d29d1475aba68/zbar-py-1.0.4.tar.gz"],
+    dev_dependency = True,
+)
