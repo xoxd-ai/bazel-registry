@@ -1,0 +1,10 @@
+{
+  "url": "https://api.github.com/repos/xoxd-ai/tempo-store/tarball/623c0e2d04d67f396480227b0d8c95cb35280f6e",
+  "strip_prefix": "xoxd-ai-tempo-store-623c0e2d04d67f396480227b0d8c95cb35280f6e",
+  "integrity": "sha256-FO7mxSOeA5qOMoYqIexM/uT8C82Ky+E9MCvllCBnKFE=",
+  "archive_type": "tar.gz",
+  "patches": {
+    "module_dot_bazel_version.patch": "sha256-Rt8wcH1peYv7xk4wP1MKD+BG0KD/WWk03QX4pOGYoEE="
+  },
+  "patch_strip": 1
+}
