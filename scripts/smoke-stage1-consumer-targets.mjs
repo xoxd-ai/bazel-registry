@@ -100,10 +100,19 @@ function schedulingBridgeScenario() {
 
 function tempoStoreScenario() {
     const version = latestPublishedVersion('tinyland_tempo_store');
+    const modules = [{ moduleName: 'tinyland_tempo_store', version }];
+    // 0.1.0 declares aspect_rules_js 2.9.1 and no rules_nodejs, so alone it
+    // selects rules_nodejs 6.3.0, which passes rule() an argument that Bazel 9
+    // removed. rules_nodejs dropped it in 6.3.3. 0.1.0 is immutable, so this
+    // consumer asks for the version the other listed modules declare. A newer
+    // tempo-store gets no help here. It must declare its own (TIN-8469).
+    if (version === '0.1.0') {
+        modules.push({ moduleName: 'rules_nodejs', version: '6.7.3' });
+    }
     return {
         key: 'tempo-store-only',
         workspaceName: 'tinyland_registry_tempo_store_only_smoke',
-        modules: [{ moduleName: 'tinyland_tempo_store', version }],
+        modules,
         targets: ['@tinyland_tempo_store//:pkg'],
         requiresPrivateArchiveAuth: true,
         successLabel: `Built isolated tempo-store consumer target (${version})`,

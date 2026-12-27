@@ -111,6 +111,10 @@ commit — see `docs/bazel-adoption-v0.md` §3 for the full convention.
   declared scheduling-kit edge. The bridge proof reads the latest active
   published bridge version and its declared kit version directly from registry
   metadata; it does not invent an unpublished successor.
+  The tempo-store consumer has one extra dependency while 0.1.0 is the newest
+  version: `rules_nodejs` 6.7.3. That entry declares no `rules_nodejs`, and the
+  6.3.0 it selects alone does not load on Bazel 9. A newer tempo-store version
+  must declare its own (TIN-8469).
 
 - `npm run smoke:public-frontend-only` / `npm run smoke:rules-tectonic-only`
   — token-free consumers of public archives: `xoxd_public_chrome` +
