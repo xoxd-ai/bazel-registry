@@ -131,8 +131,8 @@ private archives through GitHub's authenticated API tarball endpoint and fail
 closed when `TINYLAND_REGISTRY_GITHUB_TOKEN` is absent. All three run only in
 the `trusted-private-consumers` job. It runs on main and on a pull request
 whose head branch lives in this repository, never on a fork (TIN-8910). The kit smoke moved there when
-`xoxd-ai/scheduling-kit` went private (TIN-8727). It builds the newest kit
-entry, `1.0.0.bcr.1`. The bridge smoke builds `0.9.0`, which pins kit
+`xoxd-ai/scheduling-kit` went private (TIN-8727). It builds the newest listed kit
+version. The bridge smoke builds `0.9.0`, which pins kit
 `0.12.0.bcr.1` so the kit edge also resolves to an API tarball. The aggregate
 and Stage 1
 legacy-compatibility audits still run and report their failures, but they do not
@@ -151,6 +151,9 @@ removing it is a follow-up.
 
 ## Docs
 
+- [`docs/private-module-sources.md`](./docs/private-module-sources.md): how a
+  module with a private source repository is listed, and what a consumer
+  needs to fetch it (TIN-8727, TIN-9251).
 - [`docs/bazel-adoption-v0.md`](./docs/bazel-adoption-v0.md) — the full
   estate-wide Bazel adoption spec (Step A): single-version convergence,
   the two-registry chain, the exact-SHA pin convention, endpoint-free
